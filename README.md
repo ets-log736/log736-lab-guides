@@ -59,7 +59,7 @@ La période suivant la remise est utilisée par le personnel enseignant pour vé
 
 Pour permettre au vérificateur automatisé d'exécuter vos tests unitaires dans l'image `toolchain` sans accès réseau (`--network=none`), placez vos tests dans `tests/` selon l'une des conventions suivantes :
 
-- **Python :** `tests/test_*.py` ou `*_test.py` utilisant uniquement la bibliothèque standard `unittest` (`pytest` n'est pas installé).
+- **Python :** `tests/test_*.py` ou `*_test.py` avec `unittest` ou `pytest` sans dépendance externe (`pytest` 9.0.2 est préinstallé dans l'image `toolchain` `v3`).
 - **Go :** `*_test.go` avec `go test` sans dépendance externe (`GOPROXY=off`, module ou sources locales).
 - **Node.js :** `*.test.{js,mjs,cjs}` ou `*.spec.{js,mjs,cjs}` utilisant le module standard `node:test` (`node --test`). TypeScript, Jest, Mocha et Vitest ne sont pas préinstallés hors ligne.
 - **Java :** classes de test autonomes (p. ex. `tests/*Test.java`) définissant `public static void main(String[] args)` et utilisant `assert` ou une exception en cas d'échec (compilées par `javac` et exécutées avec `java -ea`). Maven, Gradle et JUnit ne sont pas préinstallés hors ligne.
