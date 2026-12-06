@@ -36,20 +36,36 @@ Le **dépôt GitHub privé de votre équipe** contient :
 Ce dépôt public ne contient ni solutions de référence, ni scénarios cachés, ni
 logique d'évaluation privée.
 
-## Remise GitHub
+## Remise GitHub et évaluation automatisée (Classroom 50)
 
-La version évaluée est la version Git enregistrée à l'heure officielle de
-remise publiée dans Moodle.
+Le cours utilise **Classroom 50** pour la création des dépôts d'équipe, la soumission des travaux et l'exécution des tests automatisés publics.
 
-À cette heure, le dépôt de l'équipe est fermé en écriture et le SHA Git de la
-branche par défaut est enregistré comme version officielle. Les modifications
-effectuées après cette heure ne font pas partie de la version évaluée.
+1. Acceptez le travail d'équipe avec l'extension CLI fournie :
+   ```sh
+   gh student accept <organisation> <classe> <lab1|lab2|lab3>
+   ```
+2. Développez et testez localement avec les cibles du `Makefile` ou avec le mode local public (`--seed`) avant de soumettre.
+3. Soumettez explicitement la version à évaluer à l'aide de `gh student submit` (qui crée et pousse une étiquette `submit/*`) :
+   ```sh
+   gh student submit
+   ```
+4. Chaque étiquette `submit/*` déclenche l'évaluation automatisée publique sur GitHub Actions et publie une *Release* contenant la note partielle automatisée, le détail des scénarios et le statut d'exécution de vos tests unitaires. En cas d'erreur technique d'infrastructure, la soumission est signalée comme évaluation indisponible (et non comme un zéro académique).
 
-Aucun tag Git de remise n'est requis.
+Seule la dernière soumission effectuée au plus tard à l'échéance officielle publiée dans **Moodle** est retenue pour la correction (les règles d'échéance et de dérogation de Moodle demeurent la référence administrative). Moodle demeure également l'unique carnet de notes officiel.
 
-La période entre la remise et la démonstration est utilisée par le personnel du
-cours pour construire les soumissions, vérifier l'infrastructure et préparer
-l'évaluation. Elle ne constitue pas une période de correction du code remis.
+La période suivant la remise est utilisée par le personnel enseignant pour vérifier vos tests d'équipe, lire vos livrables (`DESIGN.md`, `PAXOS.md`) et préparer la démonstration ; elle ne constitue pas une période de correction du code remis.
+
+## Tests de l'équipe (conventions prises en charge hors ligne)
+
+Pour permettre au vérificateur automatisé d'exécuter vos tests unitaires dans l'image `toolchain` sans accès réseau (`--network=none`), placez vos tests dans `tests/` selon l'une des conventions suivantes :
+
+- **Python :** `tests/test_*.py` ou `*_test.py` utilisant uniquement la bibliothèque standard `unittest` (`pytest` n'est pas installé).
+- **Go :** `*_test.go` avec `go test` sans dépendance externe (`GOPROXY=off`, module ou sources locales).
+- **Node.js :** `*.test.{js,mjs,cjs}` ou `*.spec.{js,mjs,cjs}` utilisant le module standard `node:test` (`node --test`). TypeScript, Jest, Mocha et Vitest ne sont pas préinstallés hors ligne.
+- **Java :** classes de test autonomes (p. ex. `tests/*Test.java`) définissant `public static void main(String[] args)` et utilisant `assert` ou une exception en cas d'échec (compilées par `javac` et exécutées avec `java -ea`). Maven, Gradle et JUnit ne sont pas préinstallés hors ligne.
+- **C / C++ et scripts autonomes :** script shell exécutable sans conteneur dans `tests/*.sh` ou cible littérale `test-unit:` dans le `Makefile` utilisant `gcc`/`g++`.
+
+Les tests d'intégration qui lancent `podman` ou `docker` demeurent exécutés localement avec `make test` / `make test-all` et sont automatiquement exclus de l'étape unitaire isolée.
 
 ## Environnement général
 
