@@ -174,9 +174,7 @@ make test SCENARIO=quorum-basic
 make test-all
 ```
 
-L'évaluation utilise également des scénarios non publiés avec d'autres valeurs
-de `R` et `W`, partitions, délais, états dupliqués ou anciens et tests de read
-repair.
+La batterie d'évaluation automatisée Classroom 50 (incluant états dupliqués ou anciens, read repair et reconvergence par anti-entropie) repose sur des scénarios publics paramétrés par `--seed` que vous pouvez reproduire localement avant de remettre votre travail. Reportez-vous au [guide général](README.md#tests-de-léquipe-conventions-prises-en-charge-hors-ligne) pour les conventions de tests unitaires dans `tests/`.
 
 ## Livrables
 
@@ -202,44 +200,39 @@ Le document doit expliquer brièvement :
 
 ## Évaluation
 
-| Élément | Poids |
-| --- | ---: |
-| Lectures et écritures par quorum | 20 % |
-| Correction du PN-Counter | 20 % |
-| Anti-entropie et convergence | 15 % |
-| Partitions, disponibilité et récupération | 15 % |
-| Protocole et environnement d'exécution | 5 % |
-| Tests de l'équipe | 5 % |
-| `DESIGN.md` | 5 % |
-| Évaluation dynamique individuelle | 15 % |
+| Élément | Volet | Poids |
+| --- | --- | ---: |
+| Lectures et écritures par quorum | Automatisé (Classroom 50) | 20 % |
+| Correction du PN-Counter | Automatisé (Classroom 50) | 20 % |
+| Anti-entropie et convergence | Automatisé (Classroom 50) | 15 % |
+| Partitions, disponibilité et récupération | Automatisé (Classroom 50) | 15 % |
+| Protocole et environnement d'exécution | Automatisé (Classroom 50) | 5 % |
+| Tests de l'équipe | Manuel (TA / preuve CI) | 5 % |
+| `DESIGN.md` | Manuel (TA) | 5 % |
+| Évaluation dynamique individuelle | Démonstration orale individuelle | 15 % |
+
+Les tests écrits par l'équipe (`tests/`) sont exécutés automatiquement hors ligne lors de la remise comme signal vérifié pour le TA ; les 5 % associés restent évalués selon la qualité des propriétés vérifiées. Moodle demeure le carnet de notes officiel.
 
 ## Évaluation dynamique
 
-Un scénario non vu à l'avance peut présenter :
+Pendant la démonstration avec le personnel enseignant, un scénario ou une trace proposée sur place peut présenter :
 
 - une partition;
 - des valeurs `N`, `R` et `W`;
 - des états PN-Counter divergents;
-- une trace d'anti-entropie.
+- une trace d'anti-entropie ou de read repair.
 
 Vous devrez pouvoir :
 
 - prévoir les réponses possibles;
-- fusionner des états;
+- fusionner des états manuellement;
 - expliquer la convergence;
-- identifier une erreur de protocole ou de quorum.
+- identifier une erreur de protocole ou de quorum dans votre code ou dans `DESIGN.md`.
 
 ## Remise et démonstration
 
 Les dates et heures officielles sont publiées dans Moodle.
 
-À l'heure de remise, le SHA Git de la branche par défaut est enregistré comme
-version officielle. La démonstration et l'évaluation utilisent cette version
-exacte.
+La soumission s'effectue via Classroom 50 (`gh student submit`, qui crée une étiquette `submit/*`) avant l'heure limite officielle. Vous pouvez soumettre plusieurs fois avant l'échéance afin de valider votre code sur l'exécuteur public ; seule la dernière remise effectuée au plus tard à l'heure limite publiée dans Moodle est retenue (les règles de Moodle demeurent la référence administrative).
 
-Les modifications ultérieures ne font pas partie de la version évaluée. Aucun
-tag Git de remise n'est requis.
-
-La période entre la remise et la démonstration est réservée à la validation par
-le personnel du cours et ne constitue pas une période de correction du code
-remis.
+La période entre la remise et la démonstration est consacrée à la préparation des fiches et à l'examen de vos tests et livrables par le personnel du cours ; elle ne constitue pas une période de correction du code remis.

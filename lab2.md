@@ -118,9 +118,7 @@ make test SCENARIO=raft-election-basic
 make test-all
 ```
 
-L'évaluation utilise également des scénarios non publiés avec d'autres
-temporisations, pertes de messages, partitions, redémarrages et ordres de
-commandes.
+La batterie d'évaluation automatisée Classroom 50 (incluant la réparation du journal et la persistance au redémarrage) repose sur des scénarios publics paramétrés par `--seed` que vous pouvez reproduire localement avant de remettre votre travail. Reportez-vous au [guide général](README.md#tests-de-léquipe-conventions-prises-en-charge-hors-ligne) pour les conventions de tests unitaires dans `tests/`.
 
 ## Paxos - analyse
 
@@ -146,41 +144,36 @@ Le dépôt GitHub de l'équipe doit contenir :
 
 ## Évaluation
 
-| Élément | Poids |
-| --- | ---: |
-| Élection et transitions de rôle | 15 % |
-| Réplication et validation du journal | 20 % |
-| Pannes, failover et réconciliation | 20 % |
-| Robustesse et stockage stable | 10 % |
-| Tests de l'équipe | 10 % |
-| Analyse Paxos | 5 % |
-| `DESIGN.md` | 5 % |
-| Évaluation dynamique individuelle | 15 % |
+| Élément | Volet | Poids |
+| --- | --- | ---: |
+| Élection et transitions de rôle | Automatisé (Classroom 50) | 15 % |
+| Réplication et validation du journal | Automatisé (Classroom 50) | 20 % |
+| Pannes, failover et réconciliation | Automatisé (Classroom 50) | 20 % |
+| Robustesse et stockage stable | Automatisé (Classroom 50) | 10 % |
+| Tests de l'équipe | Manuel (TA / preuve CI) | 10 % |
+| Analyse Paxos (`PAXOS.md`) | Manuel (TA) | 5 % |
+| `DESIGN.md` | Manuel (TA) | 5 % |
+| Évaluation dynamique individuelle | Démonstration orale individuelle | 15 % |
+
+Les tests écrits par l'équipe (`tests/`) sont exécutés automatiquement hors ligne lors de la remise comme signal vérifié pour le TA ; les 10 % associés restent évalués selon la pertinence des cas couverts. Moodle demeure le carnet de notes officiel.
 
 ## Évaluation dynamique
 
-L'équipe reçoit un scénario non vu à l'avance.
+Pendant la démonstration avec le personnel enseignant, un scénario ou une trace d'exécution (Raft ou Paxos) est présenté sur place.
 
 Vous devrez pouvoir :
 
 - prévoir le comportement du cluster;
-- interpréter une trace;
+- interpréter une trace ou un journal `raft-state.json`;
 - expliquer une décision de vote ou de commit;
-- relier un comportement incorrect à votre code.
+- relier un comportement incorrect à votre code, à `DESIGN.md` ou à `PAXOS.md`.
 
-Des questions individuelles peuvent porter sur Raft ou Paxos.
+Des questions individuelles portent sur Raft et Paxos.
 
 ## Remise et démonstration
 
 Les dates et heures officielles sont publiées dans Moodle.
 
-À l'heure de remise, le SHA Git de la branche par défaut est enregistré comme
-version officielle. La démonstration et l'évaluation utilisent cette version
-exacte.
+La soumission s'effectue via Classroom 50 (`gh student submit`, qui crée une étiquette `submit/*`) avant l'heure limite officielle. Vous pouvez soumettre plusieurs fois avant l'échéance afin de valider votre code sur l'exécuteur public ; seule la dernière remise effectuée au plus tard à l'heure limite publiée dans Moodle est retenue (les règles de Moodle demeurent la référence administrative).
 
-Les modifications ultérieures ne font pas partie de la version évaluée. Aucun
-tag Git de remise n'est requis.
-
-La période entre la remise et la démonstration est réservée à la validation par
-le personnel du cours et ne constitue pas une période de correction du code
-remis.
+La période entre la remise et la démonstration est consacrée à la préparation des fiches et à l'examen de vos tests et livrables par le personnel du cours ; elle ne constitue pas une période de correction du code remis.
